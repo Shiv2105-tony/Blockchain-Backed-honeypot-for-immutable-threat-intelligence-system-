@@ -1,0 +1,27 @@
+step 1: sudo iptables -t nat -A PREROUTING -p tcp --dport 22 -j REDIRECT --to-port 2222 : for external redirecting traffic to port 2222
+step 1.1: sudo iptables -t nat -A OUTPUT -p tcp --dport 22 -j REDIRECT --to-ports 2222 : for internal redirecting traffic to port 2222
+step 1.2: sudo iptables-save
+step 2: sudo systemctl start ssh
+step 3: sudo systemctl status ssh
+NEW TERMINAL
+step 4: sudo systemctl start mysql
+step 5: sudo systemctl status mysql
+NEW TERMINAL 
+NAVIGATE TO HONEYPOT FOLDER IN DESKTOP
+step 6: sudo python3 honeypotDB.py
+NEW TERMINAL 
+step 7: Brute force attack:
+	nmap -sV -p 22,2222 10.0.2.15
+	hydra -l testuser -P /usr/share/wordlists/rockyou.txt ssh://10.0.2.15:22   
+STOP THE ATTACK AFTER FEW SECs.
+NEW TERMINAL 
+CHECK DB
+step 8: sudo mysql -u honeypot_user -p
+step 9: USE honeypot_logs;
+step 10: SELECT * FROM ssh_attempts;
+GO TO TERMINAL THAT HONEYPOT IS RUNNING
+STOP THE PROCESS BY USING CTRL+C
+step 11: sudo python3 log_hasher.py
+NEW TERMINAL 
+(redirect to honeypot folder in desktop)
+step 12: python3 -m uvicorn dashboard:app --host 0.0.0.0 --port 8000

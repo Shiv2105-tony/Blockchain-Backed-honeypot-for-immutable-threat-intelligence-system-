@@ -1,0 +1,29 @@
+step 1: sudo apt install mysql-server -y
+step 2: sudo systemctl start mysql
+step 3: sudo systemctl start mysql
+step 4: sudo mysql -u root -p
+step 5: CREATE USER 'honeypot_user'@'localhost' IDENTIFIED BY 'kali';
+step 6: GRANT ALL PRIVILEGES ON honeypot_logs.* TO 'honeypot_user'@'localhost';
+step 7: FLUSH PRIVILEGES;
+step 8: EXIT
+
+(step 9: https://downloads.mysql.com/archives/c-python/)
+(sudo dpkg -i python3-mysql.connector_*.deb)
+(sudo apt --fix-broken install)
+(python3 -c "import mysql.connector; print('OK')")
+
+step 9: sudo mysql -u honeypot_user -p
+step 10:
+
+CREATE DATABASE IF NOT EXISTS honeypot_logs;
+USE honeypot_logs;
+CREATE TABLE IF NOT EXISTS ssh_attempts (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    timestamp DATETIME,
+    ip VARCHAR(45),
+    port INT,
+    username VARCHAR(255),
+    password TEXT
+);
+
+step 11: exit
